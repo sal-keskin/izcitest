@@ -84,15 +84,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Gösterge kutuları */
 .gostergeler { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-.gosterge { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; padding: 12px 14px; box-shadow: var(--golge); text-decoration: none; color: inherit; display: block; border-top: 3px solid var(--cizgi-koyu); }
+.gosterge { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; padding: 12px 14px; box-shadow: var(--golge); text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; }
+.gosterge::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--vurgu, var(--cizgi-koyu)); }
 a.gosterge:hover { border-color: var(--ana-acik); }
 .gosterge .ad { font-size: 12px; color: var(--ikincil); text-transform: uppercase; letter-spacing: .04em; }
 .gosterge .deger { font-size: 28px; font-weight: 600; line-height: 1.15; margin-top: 4px; }
 .gosterge .alt { font-size: 12px; color: var(--ikincil); }
-.gosterge.kritik { border-top-color: var(--kritik); }
-.gosterge.uyari { border-top-color: var(--uyari); }
-.gosterge.iyi { border-top-color: var(--iyi); }
-.gosterge.ana { border-top-color: var(--ana-acik); }
+.gosterge.kritik { --vurgu: var(--kritik); }
+.gosterge.uyari { --vurgu: var(--uyari); }
+.gosterge.iyi { --vurgu: var(--iyi); }
+.gosterge.ana { --vurgu: var(--ana-acik); }
 
 /* Düğmeler, form öğeleri */
 .dugme { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--cizgi-koyu); background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; text-decoration: none; color: var(--metin); white-space: nowrap; }
